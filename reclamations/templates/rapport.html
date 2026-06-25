@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="fa-solid fa-chart-pie"></i>
+    Rapport Statistique
+</h2>
+
+<p class="text-muted">Total réclamations : <strong>{{ total }}</strong></p>
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Par statut</h5>
+            <canvas id="chartStatut"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Par priorité</h5>
+            <canvas id="chartPriorite"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Par catégorie</h5>
+            <canvas id="chartCategorie"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Performance {% if request.user.role == 'superviseur' %}des agents{% else %}personnelle{% endif %}</h5>
+
+            <table class="table table-sm mt-3">
+                <thead>
+                    <tr>
+                        <th>Agent</th>
+                        <th>Traitées</th>
+                        <th>Résolues</th>
+                        <th>Délai moyen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for perf in performance_agents %}
+                    <tr>
+                        <td>{{ perf.nom }}</td>
+                        <td>{{ perf.nb_traitees }}</td>
+                        <td>{{ perf.nb_resolues }}</td>
+                        <td>{{ perf.duree_moyenne }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+<script>
+
+const statutLabels = [{% for s in stats_statut %}"{{ s.label }}",{% endfor %}];
+const statutData = [{% for s in stats_statut %}{{ s.count }},{% endfor %}];
+
+new Chart(document.getElementById('chartStatut'), {
+    type: 'doughnut',
+    data: {
+        labels: statutLabels,
+        datasets: [{ data: statutData }]
+    }
+});
+
+const prioriteLabels = [{% for p in stats_priorite %}"{{ p.label }}",{% endfor %}];
+const prioriteData = [{% for p in stats_priorite %}{{ p.count }},{% endfor %}];
+
+new Chart(document.getElementById('chartPriorite'), {
+    type: 'bar',
+    data: {
+        labels: prioriteLabels,
+        datasets: [{ label: 'Réclamations', data: prioriteData }]
+    }
+});
+
+const categorieLabels = [{% for c in stats_categorie %}"{{ c.categorie__nom|default:'Sans catégorie' }}",{% endfor %}];
+const categorieData = [{% for c in stats_categorie %}{{ c.count }},{% endfor %}];
+
+new Chart(document.getElementById('chartCategorie'), {
+    type: 'bar',
+    data: {
+        labels: categorieLabels,
+        datasets: [{ label: 'Réclamations', data: categorieData }]
+    }
+});
+
+</script>
+
+{% endblock %}

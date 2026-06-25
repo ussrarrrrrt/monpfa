@@ -2,69 +2,113 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between mb-4">
 
-    <h2>Liste des Réclamations</h2>
+    <h2>
+        <i class="fa-solid fa-list"></i>
+        Liste des Réclamations
+    </h2>
 
     <a href="{% url 'creer_reclamation' %}"
        class="btn btn-primary">
 
-        Nouvelle Réclamation
+        <i class="fa-solid fa-plus"></i>
+        Nouvelle
 
     </a>
 
 </div>
 
-{% for r in reclamations %}
-
-<div class="card shadow-sm mb-3">
+<div class="card">
 
     <div class="card-body">
 
-        <h4 class="card-title">
-            {{ r.titre }}
-        </h4>
+        <table class="table table-hover">
 
-        <p class="card-text">
-            {{ r.description }}
-        </p>
+            <thead>
 
-        <p>
+                <tr>
+                    <th>Numéro</th>
+                    <th>Objet</th>
+                    <th>Priorité</th>
+                    <th>Statut</th>
+                    <th>Date</th>
+                    {% if request.user.role != 'client' %}
+                        <th>Agent</th>
+                    {% endif %}
+                    <th></th>
+                </tr>
 
-            <strong>Statut :</strong>
+            </thead>
 
-            <span class="badge bg-success">
-                {{ r.statut }}
-            </span>
+            <tbody>
 
-        </p>
+            {% for reclamation in reclamations %}
 
-        <p>
+                <tr>
 
-            <strong>Numéro :</strong>
-            {{ r.numero_unique }}
+                    <td>{{ reclamation.numero }}</td>
 
-        </p>
+                    <td>{{ reclamation.objet }}</td>
 
-        <a href="{% url 'detail' r.id %}"
-           class="btn btn-dark">
+                    <td>{{ reclamation.priorite }}</td>
 
-            Voir détail
+                    <td>
 
-        </a>
+                        <span class="badge bg-primary">
+                            {{ reclamation.statut }}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        {{ reclamation.date_creation|date:"d/m/Y" }}
+                    </td>
+
+                    {% if request.user.role != 'client' %}
+                        <td>
+
+                            {% if reclamation.agent %}
+
+                                {{ reclamation.agent.username }}
+
+                            {% else %}
+
+                                Non affectée
+
+                            {% endif %}
+
+                        </td>
+                    {% endif %}
+
+                    <td>
+
+                        <a href="{% url 'detail_reclamation' reclamation.id %}"
+                           class="btn btn-outline-primary">
+
+                            Voir
+
+                        </a>
+
+                        {% if request.user.role != 'client' %}
+                            <a href="{% url 'affecter_reclamation' reclamation.id %}"
+                               class="btn btn-warning">
+                                Affecter
+                            </a>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
 
     </div>
 
 </div>
-
-{% empty %}
-
-<div class="alert alert-warning">
-
-    Aucune réclamation disponible.
-
-</div>
-
-{% endfor %}
 
 {% endblock %}

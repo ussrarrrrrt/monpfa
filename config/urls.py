@@ -6,7 +6,6 @@ urlpatterns = [
 
     path('admin/', admin.site.urls),
 
-    # PAGE LOGIN
     path(
         '',
         auth_views.LoginView.as_view(
@@ -15,13 +14,11 @@ urlpatterns = [
         name='login'
     ),
 
-    # APPLICATION
     path(
         'reclamations/',
         include('reclamations.urls')
     ),
 
-    # LOGOUT
     path(
         'logout/',
         auth_views.LogoutView.as_view(),

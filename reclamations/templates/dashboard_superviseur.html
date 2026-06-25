@@ -1,13 +1,44 @@
+```html
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h2>Dashboard Superviseur</h2>
+<h2 class="mb-4">
+    <i class="fa-solid fa-chart-column"></i>
+    Dashboard Superviseur
+</h2>
 
-<div class="alert alert-success">
+<div class="row g-4">
 
-    Supervision générale du système.
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h5>Total Réclamations</h5>
+            <h1>{{ total }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h5>En cours</h5>
+            <h1>{{ en_cours }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h5>Résolues</h5>
+            <h1>{{ resolues }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h5>Agents</h5>
+            <h1>{{ agents }}</h1>
+        </div>
+    </div>
 
 </div>
 
 {% endblock %}
+```

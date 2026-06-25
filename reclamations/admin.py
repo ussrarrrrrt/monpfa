@@ -1,15 +1,11 @@
+
 from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin
-from .models import Utilisateur, CategorieReclamation, Priorite, Reclamation, Commentaire, HistoriqueAction
+from .models import *
 
-class CustomUserAdmin(UserAdmin):
-    fieldsets = UserAdmin.fieldsets + (
-        ('Informations Spécifiques', {'fields': ('role', 'telephone')}),
-    )
-
-admin.site.register(Utilisateur, CustomUserAdmin)
-admin.site.register(CategorieReclamation)
-admin.site.register(Priorite)
+admin.site.register(Utilisateur)
+admin.site.register(Categorie)
 admin.site.register(Reclamation)
 admin.site.register(Commentaire)
-admin.site.register(HistoriqueAction)
+admin.site.register(Historique)
+admin.site.register(Notification)
+admin.site.register(PieceJointe)

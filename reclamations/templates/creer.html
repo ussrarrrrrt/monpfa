@@ -1,13 +1,15 @@
+```html
 {% extends 'base.html' %}
 
 {% block content %}
 
-<div class="card shadow">
+<div class="card">
 
-    <div class="card-body">
+    <div class="card-body p-5">
 
         <h2 class="mb-4">
 
+            <i class="fa-solid fa-file-circle-plus"></i>
             Nouvelle Réclamation
 
         </h2>
@@ -18,10 +20,10 @@
 
             {{ form.as_p }}
 
-            <button type="submit"
-                    class="btn btn-primary">
+            <button class="btn btn-primary">
 
-                Enregistrer
+                <i class="fa-solid fa-paper-plane"></i>
+                Envoyer
 
             </button>
 
@@ -32,3 +34,4 @@
 </div>
 
 {% endblock %}
+```

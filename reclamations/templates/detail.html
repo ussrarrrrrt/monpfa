@@ -2,19 +2,20 @@
 
 {% block content %}
 
-<div class="card shadow">
+<div class="card">
 
     <div class="card-body">
 
-        <h2>{{ reclamation.titre }}</h2>
+        <h2>
+            {{ reclamation.objet }}
+        </h2>
 
         <hr>
 
         <p>
 
-            <strong>Description :</strong>
-
-            {{ reclamation.description }}
+            <strong>Numéro :</strong>
+            {{ reclamation.numero }}
 
         </p>
 
@@ -22,28 +23,151 @@
 
             <strong>Statut :</strong>
 
-            <span class="badge bg-success">
-
+            <span class="badge bg-primary">
                 {{ reclamation.statut }}
-
             </span>
 
         </p>
 
         <p>
 
-            <strong>Numéro :</strong>
-
-            {{ reclamation.numero_unique }}
+            <strong>Priorité :</strong>
+            {{ reclamation.priorite }}
 
         </p>
 
-        <a href="/reclamations/"
-           class="btn btn-secondary">
+        <p>
 
-            Retour
+            <strong>Description :</strong>
 
-        </a>
+            <br>
+
+            {{ reclamation.description }}
+
+        </p>
+
+    </div>
+
+</div>
+
+
+{% if request.user.role == 'agent' or request.user.role == 'superviseur' %}
+<!-- CHANGEMENT DE STATUT -->
+
+<div class="card mt-4">
+
+    <div class="card-body">
+
+        <h4>
+
+            <i class="fa-solid fa-arrows-rotate"></i>
+            Changer le statut
+
+        </h4>
+
+        <hr>
+
+        <form method="post"
+              action="{% url 'changer_statut' reclamation.id %}">
+
+            {% csrf_token %}
+
+            <select
+                name="statut"
+                class="form-select">
+
+                <option value="en_cours">
+                    🟡 En cours
+                </option>
+
+                <option value="attente_client">
+                    🟠 Attente client
+                </option>
+
+                <option value="resolue">
+                    🟢 Résolue
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="btn btn-success mt-3">
+
+                <i class="fa-solid fa-check"></i>
+                Mettre à jour
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+{% endif %}
+
+
+<!-- DISCUSSION -->
+
+<div class="card mt-4">
+
+    <div class="card-body">
+
+        <h4>
+
+            <i class="fa-solid fa-comments"></i>
+            Discussion
+
+        </h4>
+
+        <hr>
+
+        {% for commentaire in commentaires %}
+
+        <div class="mb-3">
+
+            <strong>
+                {{ commentaire.auteur.username }}
+            </strong>
+
+            <br>
+
+            {{ commentaire.contenu }}
+
+            <small class="text-muted d-block">
+                {{ commentaire.date_commentaire }}
+            </small>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-muted">
+            Aucun commentaire pour l'instant.
+        </p>
+
+        {% endfor %}
+
+        <form method="post"
+              action="{% url 'ajouter_commentaire' reclamation.id %}">
+
+            {% csrf_token %}
+
+            <textarea
+                name="contenu"
+                class="form-control"
+                rows="4"
+                placeholder="Votre message..."></textarea>
+
+            <button
+                class="btn btn-success mt-3">
+
+                <i class="fa-solid fa-paper-plane"></i>
+                Envoyer
+
+            </button>
+
+        </form>
 
     </div>
 

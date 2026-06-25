@@ -125,6 +125,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'reclamations.Utilisateur'
 
 LOGIN_REDIRECT_URL = '/reclamations/'
-LOGIN_URL = '/'
-LOGOUT_REDIRECT_URL = '/'
-
+LOGIN_URL = 'login'
+LOGOUT_REDIRECT_URL = 'login'

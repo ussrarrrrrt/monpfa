@@ -1,13 +1,111 @@
+```html
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h2>Dashboard Agent</h2>
+<h2 class="mb-4">
+    <i class="fa-solid fa-user-tie"></i>
+    Dashboard Agent
+</h2>
 
-<div class="alert alert-primary">
+<div class="card shadow mt-4">
 
-    Gestion des réclamations clients.
+    <div class="card-body">
+
+        <h3>
+            Mes réclamations affectées
+        </h3>
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Numéro</th>
+                    <th>Objet</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for reclamation in reclamations %}
+
+                <tr>
+
+                    <td>{{ reclamation.numero }}</td>
+
+                    <td>{{ reclamation.objet }}</td>
+
+                    <td>{{ reclamation.statut }}</td>
+
+                    <td>
+
+                        <a href="{% url 'detail_reclamation' reclamation.id %}"
+                           class="btn btn-primary btn-sm">
+
+                            Ouvrir
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="4"
+                        class="text-center">
+
+                        Aucune réclamation affectée
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+{% comment %} 
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card p-4">
+            <h6>Dossiers affectés</h6>
+            <h2>{{ dossiers }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4">
+            <h6>En cours</h6>
+            <h2>{{ en_cours }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4">
+            <h6>Attente client</h6>
+            <h2>{{ attente }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4">
+            <h6>Résolues</h6>
+            <h2>{{ resolues }}</h2>
+        </div>
+    </div> {% endcomment %}
 
 </div>
 
 {% endblock %}
+```

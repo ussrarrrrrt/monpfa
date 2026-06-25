@@ -1,0 +1,66 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="fa-solid fa-gauge"></i>
+    Tableau de bord Client
+</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5>
+                <i class="fa-solid fa-folder text-primary"></i>
+                Total Réclamations
+            </h5>
+
+            <h1 class="mt-3">
+                {{ total_reclamations }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5>
+                <i class="fa-solid fa-spinner text-warning"></i>
+                En cours
+            </h5>
+
+            <h1 class="mt-3">
+                {{ en_cours }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5>
+                <i class="fa-solid fa-circle-check text-success"></i>
+                Résolues
+            </h5>
+
+            <h1 class="mt-3">
+                {{ resolues }}
+            </h1>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="{% url 'creer_reclamation' %}"
+       class="btn btn-primary btn-lg">
+
+        <i class="fa-solid fa-plus"></i>
+        Nouvelle Réclamation
+
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2>
+        Affecter la réclamation
+    </h2>
+
+    <hr>
+
+    <p>
+        <strong>Numéro :</strong>
+        {{ reclamation.numero }}
+    </p>
+
+    <p>
+        <strong>Objet :</strong>
+        {{ reclamation.objet }}
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <label class="form-label">
+            Choisir un agent
+        </label>
+
+        <select
+            name="agent"
+            class="form-select"
+        >
+
+            {% for agent in agents %}
+
+            <option value="{{ agent.id }}">
+                {{ agent.username }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br>
+
+        <button
+            type="submit"
+            class="btn btn-success"
+        >
+            Affecter
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
